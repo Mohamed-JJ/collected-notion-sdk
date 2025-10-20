@@ -33,20 +33,20 @@ class NotionCRUD {
         let results = data.results;
 
         while (data.has_more) {
-            payload.start_cursor = data.next_cursor;
-            const nextResponse = await fetch(url, {
-                method: 'POST',
-                headers: this.headers,
-                body: JSON.stringify(payload)
-            });
+    		payload.start_cursor = data.next_cursor;
+    		const nextResponse = await fetch(url, {
+        		method: 'POST',
+        		headers: this.headers,
+        		body: JSON.stringify(payload)
+    		});
 
-            if (!nextResponse.ok) {
-                throw new Error(`Failed to fetch more pages: ${await nextResponse.text()}`);
-            }
+    		if (!nextResponse.ok) {
+        		throw new Error(`Failed to fetch more pages: ${await nextResponse.text()}`);
+    		}
 
-            const nextData = await nextResponse.json();
-            results = results.concat(nextData.results);
-        }
+    		data = await nextResponse.json();
+    		results = results.concat(data.results);
+	}
 
         return results;
     }
